@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Grandmaster — Sistem Latihan & Ujian 9 Level</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge-rank" id="currentRankBadge">LEVEL 1 / 9</span>
+      <h1>Memory Grandmaster</h1>
+      <p class="subtitle">Mastery-Based Memory &amp; Knowledge Integration System</p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">
+        <span class="stat-label">Peringkat Saat Ini</span>
+        <strong id="currentTitle">Memory Beginner</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Total Sesi Harian</span>
+        <strong id="totalSessions">0 Sesi</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">5 Pilar Kemampuan</span>
+        <strong id="pillarScore">0%</strong>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="curriculum">1. Peta 9 Level</button>
+    <button class="tab-btn" data-tab="training">2. Simulasi Hafalan (Lvl 1–9)</button>
+    <button class="tab-btn" data-tab="quiz">3. Kuis Understanding &amp; Application (Lvl 6–9)</button>
+    <button class="tab-btn" data-tab="daily">4. Program Harian &amp; Mingguan</button>
+    <button class="tab-btn" data-tab="exam">5. Ujian Kenaikan Level</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: KURIKULUM 9 LEVEL -->
+    <section id="tab-curriculum" class="tab-panel active">
+      <div class="panel-header">
+        <h2>Peta Perjalanan Menuju Memory Grandmaster</h2>
+        <p>Kenaikan level berbasis kompetensi (<em>mastery-based</em>). Selesaikan ujian pada level aktif untuk membuka level berikutnya.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card"><strong>1. Spatial Memory</strong><span>Memory Palace &amp; lokasi imajiner</span></div>
+        <div class="pillar-card"><strong>2. Associative Memory</strong><span>Menghubungkan informasi baru &amp; lama</span></div>
+        <div class="pillar-card"><strong>3. Active Recall</strong><span>Mengingat tanpa melihat catatan</span></div>
+        <div class="pillar-card"><strong>4. Long Term Retention</strong><span>Pengulangan berselang (Spaced)</span></div>
+        <div class="pillar-card"><strong>5. Conceptual Mastery</strong><span>Memahami, menghubungkan, menjelaskan</span></div>
+      </div>
+
+      <div id="levelsGrid" class="levels-grid"></div>
+    </section>
+
+    <!-- TAB 2: ARENA LATIHAN & SIMULASI -->
+    <section id="tab-training" class="tab-panel">
+      <div class="panel-header">
+        <h2>Arena Latihan Praktik (3 Domain Materi)</h2>
+        <p>Latih ingatan menggunakan materi dasar, akademik, dan Al-Qur'an sesuai teknik level pilihanmu.</p>
+      </div>
+
+      <div class="controls-row">
+        <label>
+          Pilih Level Latihan:
+          <select id="trainLevelSelect"></select>
+        </label>
+        <label>
+          Domain Materi:
+          <select id="domainSelect">
+            <option value="dasar">1. Memori Dasar (Kata, Angka, Urutan)</option>
+            <option value="akademik">2. Memori Akademik (Pendidikan Islam &amp; Teori)</option>
+            <option value="quran">3. Memori Al-Qur'an (Surah, Urutan &amp; Makna)</option>
+          </select>
+        </label>
+        <button id="btnStartDrill" class="btn-primary">Mulai Simulasi Hafalan</button>
+      </div>
+
+      <div id="levelGuideBox" class="info-box"></div>
+
+      <div id="drillStage" class="drill-stage hidden">
+        <div class="drill-header">
+          <span id="drillPhaseBadge" class="phase-badge">FASE 1: ENCODING (HAFALKAN)</span>
+          <span id="drillTimer" class="timer-display">00:30</span>
+        </div>
+        <div id="drillPrompt" class="drill-prompt"></div>
+        <div id="drillCards" class="cards-grid"></div>
+        <div id="recallArea" class="recall-area hidden">
+          <p><strong>Active Recall:</strong> Tuliskan kembali item yang kamu ingat (pisahkan dengan koma atau baris baru) tanpa melihat catatan!</p>
+          <textarea id="recallInput" rows="5" placeholder="Ketik jawabanmu di sini..."></textarea>
+          <div class="action-row">
+            <button id="btnSubmitRecall" class="btn-primary">Periksa Akurasi Recall</button>
+          </div>
+        </div>
+        <div id="drillResult" class="result-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KUIS UNDERSTANDING & APPLICATION (LEVEL 6-9) -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="panel-header">
+        <h2>Uji Konseptual &amp; Studi Kasus (Level 6 – 9)</h2>
+        <p>Mulai Level 6, ujian tidak cukup hanya menghitung jumlah hafalan. Uji <strong>Understanding (&ge;85%)</strong> dan <strong>Application (&ge;80%)</strong> secara otomatis.</p>
+      </div>
+
+      <div class="controls-row">
+        <label>
+          Target Level Lanjutan:
+          <select id="quizLevelSelect">
+            <option value="6">Level 6 — Memory Expert (1 Bab Konsep &amp; Dalil)</option>
+            <option value="7">Level 7 — Memory Master (Sintesis 3 Bab &amp; Perbandingan Tokoh)</option>
+            <option value="8">Level 8 — Grandmaster Candidate (Struktur Buku &amp; Argumen Akademik)</option>
+            <option value="9">Level 9 — Memory Grandmaster (Integrasi Lintas Disiplin &amp; Kritik)</option>
+          </select>
+        </label>
+        <label>
+          Rumpun Kajian:
+          <select id="quizTopicSelect">
+            <option value="all">Semua Topik (Pendidikan Islam + Tafsir Tematik)</option>
+            <option value="pendidikan">Filsafat &amp; Teori Pendidikan Islam</option>
+            <option value="tafsir">Tafsir Tematik &amp; Epistemologi Al-Qur'an</option>
+          </select>
+        </label>
+        <button id="btnStartQuiz" class="btn-primary">Mulai Kuis Evaluasi</button>
+      </div>
+
+      <div id="quizContainer" class="card hidden">
+        <div class="drill-header">
+          <span class="phase-badge" id="quizMetaBadge">LEVEL 6 • UJIAN KONSEPTUAL</span>
+          <span class="timer-display" id="quizQuestionCounter">Soal 1 / 6</span>
+        </div>
+        <form id="quizForm"></form>
+        <div class="action-row mt-1">
+          <button type="button" id="btnSubmitQuiz" class="btn-primary">Kirim Jawaban &amp; Hitung Skor</button>
+        </div>
+        <div id="quizResultBox" class="result-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PROGRAM HARIAN & MINGGUAN -->
+    <section id="tab-daily" class="tab-panel">
+      <div class="panel-header">
+        <h2>Program Latihan Harian &amp; Jadwal Mingguan</h2>
+        <p>Konsistensi 30–45 menit per hari (estimasi total perjalanan 12–18 bulan / &plusmn;567 hari).</p>
+      </div>
+
+      <div class="split-2">
+        <div class="card">
+          <div class="card-head-row">
+            <h3>Timer Sesi Harian</h3>
+            <select id="programModeSelect">
+              <option value="30">Program Standar (30 Menit)</option>
+              <option value="45">Program Intensif (45 Menit)</option>
+            </select>
+          </div>
+          <div id="dailyRoutineList" class="routine-list"></div>
+          <div class="timer-widget">
+            <div class="timer-big" id="routineTimerDisplay">05:00</div>
+            <p id="routineActiveLabel">Pilih blok latihan di atas untuk memulai timer</p>
+            <div class="action-row" style="justify-content:center;">
+              <button id="btnStartRoutineTimer" class="btn-primary">Mulai Timer</button>
+              <button id="btnResetRoutineTimer" class="btn-secondary">Reset</button>
+              <button id="btnCompleteDailySession" class="btn-success">Tandai Sesi Hari Ini Selesai</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Program Latihan Mingguan (Senin – Minggu)</h3>
+          <table class="clean-table">
+            <thead>
+              <tr><th>Hari</th><th>Fokus Latihan</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Senin</strong></td><td>Teknik mengingat baru</td></tr>
+              <tr><td><strong>Selasa</strong></td><td>Asosiasi dan visualisasi</td></tr>
+              <tr><td><strong>Rabu</strong></td><td>Memory Palace (metode lokasi)</td></tr>
+              <tr><td><strong>Kamis</strong></td><td>Active Recall materi bacaan</td></tr>
+              <tr><td><strong>Jumat</strong></td><td>Spaced Repetition (pengulangan berselang)</td></tr>
+              <tr><td><strong>Sabtu</strong></td><td>Ujian praktik &amp; simulasi retensi</td></tr>
+              <tr><td><strong>Minggu</strong></td><td>Evaluasi dan penguatan materi</td></tr>
+            </tbody>
+          </table>
+
+          <div class="info-box mt-1">
+            <strong>Jadwal Spaced Repetition (Level 6+):</strong><br />
+            Ulangi materi pada <strong>Hari ke-1, Hari ke-3, Hari ke-7, Hari ke-14, dan Hari ke-30</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: UJIAN KENAIKAN LEVEL -->
+    <section id="tab-exam" class="tab-panel">
+      <div class="panel-header">
+        <h2>Ujian Kenaikan Level (Mastery Evaluation)</h2>
+        <p>Syarat lulus: <strong>Total Nilai &ge; 85/100</strong> dan <strong>tidak ada satu pun komponen di bawah standar minimal</strong>.</p>
+      </div>
+
+      <div class="split-2">
+        <div class="card">
+          <h3 id="examLevelHeader">Ujian Level 1: Memory Beginner</h3>
+          <div id="examSpecBox" class="info-box"></div>
+
+          <div class="retention-box">
+            <h4>1. Kontrol Jeda Retensi (Retention Timer)</h4>
+            <p id="retentionRequirementText">Syarat jeda waktu level ini: 10 menit setelah menghafal.</p>
+            <div class="action-row">
+              <button id="btnStartRetentionWait" class="btn-secondary">Mulai Hitung Jeda Retensi</button>
+              <button id="btnSimulateWait" class="btn-outline" title="Untuk pengujian cepat">Simulasi Jeda Selesai</button>
+            </div>
+            <p class="status-text" id="retentionStatus">Status Retensi: Belum dimulai</p>
+          </div>
+
+          <form id="examEvaluationForm" class="exam-form">
+            <h4>2. Input Skor 4 Komponen Ujian (0–100%)</h4>
+
+            <label>
+              Recall — Mengingat kembali tanpa bantuan (Bobot 30% | Min: 90%)
+              <input type="number" id="scoreRecall" min="0" max="100" value="90" required />
+            </label>
+
+            <label>
+              Retention — Mengingat setelah jeda waktu (Bobot 30% | Min: 85%)
+              <input type="number" id="scoreRetention" min="0" max="100" value="85" required />
+            </label>
+
+            <label>
+              Understanding — Menjelaskan dengan bahasa sendiri (Bobot 20% | Min: 85%)
+              <input type="number" id="scoreUnderstanding" min="0" max="100" value="85" required />
+            </label>
+
+            <label>
+              Application — Menggunakan informasi dalam kasus baru (Bobot 20% | Min: 80%)
+              <input type="number" id="scoreApplication" min="0" max="100" value="80" required />
+            </label>
+
+            <label>
+              Catatan Refleksi / Ringkasan Active Recall (Tanpa melihat buku):
+              <textarea id="examReflection" rows="3" placeholder="Tuliskan poin utama atau penjelasan konsep yang kamu uji..." required></textarea>
+            </label>
+
+            <button type="submit" class="btn-primary full-width">Evaluasi &amp; Putuskan Kenaikan Level</button>
+          </form>
+
+          <div id="examVerdict" class="result-box hidden"></div>
+        </div>
+
+        <div class="card">
+          <h3>Standar Kelulusan &amp; Riwayat Ujian</h3>
+          <table class="clean-table">
+            <thead>
+              <tr><th>Komponen</th><th>Bobot</th><th>Minimal</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Recall</td><td>30%</td><td>&ge; 90%</td></tr>
+              <tr><td>Retention</td><td>30%</td><td>&ge; 85%</td></tr>
+              <tr><td>Understanding</td><td>20%</td><td>&ge; 85%</td></tr>
+              <tr><td>Application</td><td>20%</td><td>&ge; 80%</td></tr>
+            </tbody>
+          </table>
+
+          <h4 class="mt-1">Riwayat Ujian</h4>
+          <ul id="examHistoryList" class="history-list"></ul>
+
+          <div class="backup-bar">
+            <button id="btnExportProgress" class="btn-secondary">Export Progres (.json)</button>
+            <button id="btnResetAll" class="btn-danger">Reset Semua Data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Prinsip Utama: <em>"Jangan mengejar kecepatan naik level, tetapi kejar kemampuan yang benar-benar bertahan dalam ingatan."</em></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
