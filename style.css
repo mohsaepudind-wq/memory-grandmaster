@@ -1,0 +1,61 @@
+/* Tambahkan di bagian paling bawah style.css */
+.quiz-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.quiz-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.quiz-type-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+.quiz-type-badge.understanding {
+  background: rgba(59, 130, 246, 0.2);
+  color: var(--blue);
+}
+.quiz-type-badge.application {
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--gold);
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+.quiz-option-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.quiz-option-label:hover {
+  border-color: var(--gold);
+}
+.quiz-explanation {
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  background: #0f172a;
+  border-left: 3px solid var(--emerald);
+}
+.quiz-explanation.wrong {
+  border-left-color: var(--danger);
+}
